@@ -1,0 +1,53 @@
+name: Build Relentless Squad AI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Minecraft 1.21.1 Fabric mod
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Set up Gradle 8.12.1
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.12.1'
+
+      - name: Verify project files are present
+        shell: bash
+        run: |
+          PROJECT_DIR="RelentlessSquadAI_Java"
+          if [ ! -f "$PROJECT_DIR/build.gradle" ] || [ ! -d "$PROJECT_DIR/src/main" ]; then
+            echo "::error::Project folder is missing. Expected RelentlessSquadAI_Java/build.gradle and RelentlessSquadAI_Java/src/main."
+            echo "Repository files found:"
+            find . -maxdepth 4 -type f -not -path './.git/*' | sort | head -150
+            exit 1
+          fi
+
+      - name: Build the mod
+        working-directory: ./RelentlessSquadAI_Java
+        run: gradle --no-daemon clean build --stacktrace
+
+      - name: Upload built JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: relentless-squad-ai-1.21.1
+          path: RelentlessSquadAI_Java/build/libs/*.jar
+          if-no-files-found: error
