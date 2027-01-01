@@ -1,0 +1,33 @@
+Relentless Squad AI 0.4.0 — build status
+Target: Minecraft Java 1.21.1 / Fabric / Java 21
+
+SOURCE UPDATE: IMPLEMENTED IN SOURCE
+- Four flexible squad slots; no fixed elite slot.
+- Weighted roster selection with one ordinary slot reviewed every 30 seconds. Replacement decisions remain locked through the delayed respawn.
+- Elite pool cooldown: at least five in-game minutes between elite selections per player.
+- Adult zombie escort / approach speed boost, removed at combat range.
+- Skeleton cover relocation with speed boost only during relocation; vanilla aim and shooting remain unchanged.
+- Spider escort behavior removed; screened ceiling ambush added.
+- Creeper breach widened to solid destructible obstructions, plus capped dug-shaft fortification detection.
+- Drowned contextual spawn after sustained water exposure, with a modest water-only speed effect.
+- Witch elite support buffs and hit-and-run behavior; vanilla potion behavior retained.
+- Multi-stage tactical retreat: inefficiency checks, move to cover, wait unseen, then delayed respawn. Elite type is preserved.
+- Bounded and periodically pruned player excavation history.
+
+OFFLINE CHECKS: PASSED
+- fabric.mod.json and mixin JSON parse successfully.
+- All declared mixin source files exist.
+- Shell build script syntax passes `sh -n`.
+- Java compiler parsed the source files without syntax diagnostics; full compilation stops because Minecraft/Fabric/SLF4J classes are unavailable in the environment.
+- Legacy 0.3.0 version references and obsolete spider escort/high-ground goals were removed.
+
+BUILD: NOT VERIFIED IN THIS ENVIRONMENT
+- OpenJDK 21 is available.
+- Gradle is not installed; no usable Gradle distribution or dependency cache is available.
+- Network/DNS access to retrieve the Gradle distribution and Fabric/Minecraft dependencies is unavailable.
+- Therefore no successful Gradle/Loom compilation or Minecraft runtime test is claimed.
+
+NEXT VALIDATION
+1. On a network-enabled machine with JDK 21 and Gradle 8.12.1+, run: gradle --no-daemon clean build
+2. Confirm build/libs/relentless-squad-ai-0.4.0.jar exists.
+3. Test in Minecraft 1.21.1 Fabric: ceiling ambush, shielded shaft detection, varied block breach, underwater spawn, witch support/debuff behavior, and retreat visibility.

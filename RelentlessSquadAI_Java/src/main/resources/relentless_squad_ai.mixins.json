@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.relentlesssquad.ai.mixin",
+  "refmap": "relentless_squad_ai-refmap.json",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MobEntityMixin",
+    "MobEntityAccessor",
+    "BlockItemMixin",
+    "SpawnHelperInfoMixin",
+    "LivingEntityDamageMixin",
+    "SlimeEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "relentless_squad_ai",
+  "version": "${version}",
+  "name": "Relentless Squad AI",
+  "description": "Server-side coordinated hostile mob AI with persistent per-player squads.",
+  "authors": ["Relentless Squad AI"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.relentlesssquad.RelentlessSquadAI"]
+  },
+  "mixins": ["relentless_squad_ai.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "=1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
